@@ -18,7 +18,7 @@ The Cloudflare Tunnel app allows you setting up a secure tunnel to access your U
 1. From your newly created tunnel configuration page on Cloudflare, copy the connector running command. It doesn't matter which environment you select at the top – each command contains the same token.
 <img width=800 src="https://github.com/Radiokot/umbrel-cloudflared/assets/5675681/8bba203b-04ea-4a42-b6ad-d4eafd187aa4" />
 
-> ⚠ **Store your token carefully.** This command includes a sensitive token that allows the connector to run. Anyone with access to this token will be able to run the tunnel.
+> ⚠ Handle this command carefully. It includes a sensitive token that allows the connector to run. Anyone with access to this token will be able to run the tunnel.
 
 ---
 
@@ -47,7 +47,30 @@ Here, we've specified the subdomain and the domain to access the app from the In
 
 ### Advanced: route to a protected app
 
-If the app you want to expose 
+If the app you want to expose is protected by the Umbrel authentication (you have to enter the Umbrel password to access it), there are two ways do the thing:
+- Either disable the Umbrel auth for it by adding the `PROXY_AUTH_ADD: "false"` app proxy env option to the app docker-compose file, and then expose the app as an unprotected one;
+- Or make a route directly to the app web interface container by finding out its internal hostname and port, which is to be described below.
+
+> ⚠ Apps accessible from the Internet incentivize attackers and bots to hack into them. If you expose a protected app, make sure it has strong internal access control.
+
+In order to find out the name of the app web interface container, you have to examine its docker-compose file in the Umbrel apps repository, but unlike the first option with disabling the auth, doesn't require SSH access to your Umbrel. 
+
+For example, let's expose PhotoPrism app, which not only has its own access control, but is also protected by Umbrel.
+
+1. Find the app directory in the [Umbrel apps repository](https://github.com/getumbrel/umbrel-apps?search=1). For PhotoPrism it is `photoprism`;
+2. Under the app directory, open the `docker-compose.yml` file;
+3. At the top of the file, take a look at [`app_proxy` configuration](https://github.com/getumbrel/umbrel-apps/blob/f4bd3f09698c3ef82c3ac178fdb173ef632224eb/photoprism/docker-compose.yml#L3-L7). We are looking for the `APP_HOST` and `APP_PORT` options:
+<img width=300 src="https://github.com/Radiokot/umbrel-cloudflared/assets/5675681/af44fe28-00fd-4121-b425-5f2780627926" />
+
+If `APP_HOST` or `APP_PORT` option instead of a value has a variable reference, like `${ELECTRS_APP_PORT}`, look for the value in the `exports.sh` file under the app directory.
+
+So, from the docker-compose file, we've found out that the PhotoPrism web interface is directly accessible at `photoprism_web_1:8087`. This address only works within the private Umbrel local network, but the tunnel app is also in it, so the address is reachable.
+
+Fill the Cloudflare Public hostname creation form as in the following example:
+<img width=850 src="https://github.com/Radiokot/umbrel-cloudflared/assets/5675681/03e27f41-5f2f-4b3c-ad5c-941c26c5d7aa" />
+
+Here, we've specified the subdomain and the domain to access the app from the Internet. In the service section, we've selected `HTTP` type and entered the internal app hostname and port – in this case it is `photoprism_web_1:8087`, but for other apps they will be different.
+
 
 ### Verify your route
 1. Open the Cloudflare Tunnel Umbrel app dashboard and check if your newly added rote have appeared:
