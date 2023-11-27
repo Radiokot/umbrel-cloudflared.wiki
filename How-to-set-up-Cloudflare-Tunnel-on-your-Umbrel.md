@@ -1,5 +1,3 @@
-# How to set up Cloudflare Tunnel on your Umbrel
-
 The Cloudflare Tunnel app allows you setting up a secure tunnel to access your Umbrel apps from the Internet using Cloudflare network. With Tunnel, you do not send traffic to an external IP — instead, this app containing a lightweight tunneling daemon (cloudflared) creates outbound-only connections to Cloudflare's global network.
 
 > **In order to use app, you must have a set-up Cloudflare account with added domains.**
@@ -44,3 +42,11 @@ For example, to expose the mempool app on port 3006, fill the hostname creation 
 <img width=850 src="https://github.com/Radiokot/umbrel-cloudflared/assets/5675681/edb8f862-a274-4d13-8231-7946c50beb8a" />
 
 Here, we've specified the subdomain and the domain to access the app from the Internet. In the service section, we've selected `HTTP` type and entered the URL under which you visit the app in the local network – in this case it is `rp4.local:3006`, but your Umbrel's hostname will be different.
+
+### Verify your route
+1. Open the Cloudflare Tunnel Umbrel app dashboard and check if your newly added rote have appeared:
+<img width=700 src="https://github.com/Radiokot/umbrel-cloudflared/assets/5675681/a0bcccaf-1c7f-4825-a226-87ae614ca2cf" />
+
+2. Follow the route public endpoint by clicking it and check if your app is accessible:
+<img width=300 src="https://github.com/Radiokot/umbrel-cloudflared/assets/5675681/f112b086-f667-4abd-a3b8-a252550ff7d1" />
+
