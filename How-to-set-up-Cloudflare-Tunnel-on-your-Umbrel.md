@@ -53,7 +53,7 @@ If the app you want to expose is protected by the Umbrel authentication (you hav
 
 > ⚠ Apps accessible from the Internet incentivize attackers and bots to hack into them. If you expose a protected app, make sure it has strong internal access control.
 
-In order to find out the name of the app web interface container, you have to examine its docker-compose file in the Umbrel apps repository, but unlike the first option with disabling the auth, doesn't require SSH access to your Umbrel. 
+In order to find out the name of the app web interface container, you have to examine its docker-compose file in the Umbrel apps repository, but unlike the first option with disabling the auth, this one doesn't require SSH access to your Umbrel. 
 
 For example, let's expose PhotoPrism app, which not only has its own access control, but is also protected by Umbrel.
 
