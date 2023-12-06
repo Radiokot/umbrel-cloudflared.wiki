@@ -1,1 +1,1 @@
-Welcome to the umbrel-cloudflared wiki!
+* **[How to set up Cloudflare Tunnel on your Umbrel](/Radiokot/umbrel-cloudflared/wiki/How-to-set-up-Cloudflare-Tunnel-on-your-Umbrel)**
