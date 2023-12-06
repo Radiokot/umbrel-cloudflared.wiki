@@ -1,1 +1,2 @@
-* **[How to set up Cloudflare Tunnel on your Umbrel](/Radiokot/umbrel-cloudflared/wiki/How-to-set-up-Cloudflare-Tunnel-on-your-Umbrel)**
+* **[How to set up Cloudflare Tunnel on your Umbrel](/Radiokot/umbrel-cloudflared/wiki/How-to-set-up-Cloudflare-Tunnel-on-your-Umbrel)**<br>
+Once you've done setting it up the Cloudflare account, check out this guide with examples to configure your own tunnel
