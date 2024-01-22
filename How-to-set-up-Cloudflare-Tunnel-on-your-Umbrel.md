@@ -38,6 +38,8 @@ Go to the tunnel configuration page on Cloudflare and enter the "Public Hostname
 
 To add a new route, click the "Add a public hostname" button and follow one of the instructions below.
 
+> 💡 You can add [as many routes as you want](https://github.com/Radiokot/umbrel-cloudflared/discussions/2) under the "Public Hostname" tab. No need to run multiple tunnels for this.
+
 ### Simple: route to an unprotected app
 If the app you want to expose is not protected by the Umbrel authentication (you don't have to enter the Umbrel password to access it), expose it by adding a rote from a desired subdomain directly to the app port. 
 For example, to expose the mempool app on port 3006, fill the hostname creation form as in the following example:
