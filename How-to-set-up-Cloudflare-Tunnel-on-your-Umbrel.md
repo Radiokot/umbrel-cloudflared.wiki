@@ -5,8 +5,8 @@ The [Cloudflare Tunnel app](https://apps.umbrel.com/app/cloudflared) allows you 
 > ⚠ Apps accessible from the Internet incentivize attackers and bots to hack into them. Only expose harmless apps or those having strong internal access control.
 
 ## Create a tunnel on Cloudflare
-1. Open the [Cloudflare Zero trust dashboard](https://one.dash.cloudflare.com/), expand the Access menu section and go to the Tunnels page:
-<img width=200 src="https://github.com/Radiokot/umbrel-cloudflared/assets/5675681/65fa59d0-299a-42a1-8c5c-b6c2ce3230bc" />
+1. Open the [Cloudflare Zero trust dashboard](https://one.dash.cloudflare.com/). On the menu on the left, expand the Networks section and go to the Tunnels page:
+<img width=200 src="https://github.com/Radiokot/umbrel-cloudflared/assets/5675681/d8bc77a8-92c5-41a3-89f7-615999901e7b" />
 
 ---
 
