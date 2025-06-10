@@ -10,7 +10,10 @@ The [Cloudflare Tunnel app](https://apps.umbrel.com/app/cloudflared) allows you 
 
 ---
 
-2. Create a new tunnel by clicking the "Create a tunnel" button: in the creation form, enter the name of your tunnel and click the "Save tunnel" button:
+2. Create a new tunnel by clicking the "Create a tunnel" button: 
+- Select the "Cloudflared" type
+- Enter the name of your tunnel (it will only be shown in the Cloudflare dashboard)
+- Click the "Save tunnel" button:
 <img width=800 src="https://github.com/Radiokot/umbrel-cloudflared/assets/5675681/25bee4fe-39ba-402f-9026-0ca6e0f5f2b3" />
 
 
