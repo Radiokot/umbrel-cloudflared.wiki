@@ -1,7 +1,9 @@
 The [Cloudflare Tunnel app](https://apps.umbrel.com/app/cloudflared) allows you setting up a secure tunnel to access your Umbrel apps from the Internet using Cloudflare network. With Tunnel, you do not send traffic to an external IP — instead, this app containing a lightweight tunneling daemon (cloudflared) creates outbound-only connections to Cloudflare's global network.
 
 > In order to use app, you must have a set-up Cloudflare account with added domains.
-
+>
+> Only web apps can be exposed. Cloudflare Tunnel only supports HTTP(S) and WebSocket traffic. Other protocols, like in Electrum or Stratum, will not pass through.
+>
 > ⚠ Apps accessible from the Internet incentivize attackers and bots to hack into them. Only expose harmless apps or those having strong internal access control.
 
 ## Create a tunnel on Cloudflare
